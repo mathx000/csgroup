@@ -15,7 +15,7 @@ function toRows(d: ContactInput): [string, string | undefined][] {
     ["Descrição", d.description],
   ];
   return d.area === "construcao"
-    ? [["Área", "Construção"], ...common, ["Telefone", d.phone], ["Localização", d.location], ["Tipo de obra", d.workType], ["Orçamento indicativo", d.budget]]
+    ? [["Área", "Construção"], ...common, ["Serviço pretendido", d.service], ["Telefone", d.phone], ["Localização", d.location], ["Tipo de obra", d.workType], ["Orçamento indicativo", d.budget]]
     : [["Área", "Visualização 3D"], ...common, ["Empresa", d.company], ["Tipo de projeto", d.projectType], ["Serviço pretendido", d.service]];
 }
 

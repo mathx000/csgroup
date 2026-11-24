@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="bg-carvao text-osso">
       <div className="mx-auto grid max-w-site gap-12 px-6 py-16 md:grid-cols-4">
         <div className="md:col-span-1">
-          <Logo light />
+          <Logo light monogram={false} />
         </div>
         <nav aria-label="Rodapé">
           <h2 className="font-display text-xl">Navegação</h2>
@@ -22,6 +22,9 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm text-osso/80">
             <li><Link className="hover:text-areia" href="/construcao">Construção e execução de obras</Link></li>
             <li><Link className="hover:text-areia" href="/visualizacao-3d">Visualização arquitetónica 3D</Link></li>
+            <li><Link className="hover:text-areia" href="/contactos">Promoção imobiliária</Link></li>
+            <li><Link className="hover:text-areia" href="/construcao">Construção civil</Link></li>
+            <li><Link className="hover:text-areia" href="/contactos">Aluguer de maquinaria e equipamentos</Link></li>
           </ul>
         </div>
         <div>

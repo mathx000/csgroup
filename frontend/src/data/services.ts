@@ -4,6 +4,9 @@ export const constructionServices = [
   { title: "Remodelação e reabilitação", text: "Intervenções em imóveis existentes, de interiores a fachadas." },
   { title: "Obras para empresas", text: "Execução de espaços comerciais e de serviços." },
   { title: "Acompanhamento de obra", text: "Coordenação dos trabalhos e comunicação regular com o cliente." },
+  { title: "Promoção imobiliária", text: "Promoção e divulgação de projetos imobiliários." },
+  { title: "Construção civil", text: "Execução de trabalhos de construção civil." },
+  { title: "Aluguer de maquinaria e equipamentos", text: "Aluguer de maquinaria e equipamentos para obras." },
 ];
 
 export const visualizationServices = [

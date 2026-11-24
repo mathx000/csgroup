@@ -5,6 +5,14 @@ import { useRef, useState, type FormEvent, type ReactNode } from "react";
 type Area = "construcao" | "visualizacao";
 type Status = "idle" | "sending" | "success" | "error";
 
+const serviceOptions: { title: string; area: Area }[] = [
+  { title: "Construção e execução de obras", area: "construcao" },
+  { title: "Visualização arquitetónica 3D", area: "visualizacao" },
+  { title: "Promoção imobiliária", area: "construcao" },
+  { title: "Construção civil", area: "construcao" },
+  { title: "Aluguer de maquinaria e equipamentos", area: "construcao" },
+];
+
 const inputCls = "mt-1 w-full border border-bruma bg-white/60 px-3 py-2.5 text-carvao";
 
 function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: ReactNode }) {
@@ -21,6 +29,9 @@ function Field({ id, label, optional, error, children }: { id: string; label: st
 
 export function ContactForm({ initialArea = "construcao", lockArea = false }: { initialArea?: Area; lockArea?: boolean }) {
   const [area, setArea] = useState<Area>(initialArea);
+  const [service, setService] = useState(
+    initialArea === "construcao" ? serviceOptions[0].title : serviceOptions[1].title,
+  );
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -70,10 +81,20 @@ export function ContactForm({ initialArea = "construcao", lockArea = false }: { 
         <fieldset>
           <legend className="text-sm text-carvao">Que serviço pretende?</legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            {([["construcao", "Construção"], ["visualizacao", "Visualização 3D"]] as const).map(([v, l]) => (
-              <label key={v} className={`cursor-pointer border px-4 py-3 text-center text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-areia-escura ${area === v ? "border-carvao bg-carvao text-osso" : "border-bruma"}`}>
-                <input type="radio" name="area-escolha" className="sr-only" checked={area === v} onChange={() => setArea(v)} />
-                {l}
+            {serviceOptions.map((option) => (
+              <label key={option.title} className={`cursor-pointer border px-4 py-3 text-center text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-areia-escura ${service === option.title ? "border-carvao bg-carvao text-osso" : "border-bruma"}`}>
+                <input
+                  type="radio"
+                  name="service"
+                  value={option.title}
+                  className="sr-only"
+                  checked={service === option.title}
+                  onChange={() => {
+                    setService(option.title);
+                    setArea(option.area);
+                  }}
+                />
+                {option.title}
               </label>
             ))}
           </div>
@@ -95,15 +116,17 @@ export function ContactForm({ initialArea = "construcao", lockArea = false }: { 
           <>
             <Field id="company" label="Empresa" optional><input id="company" name="company" autoComplete="organization" className={inputCls} /></Field>
             <Field id="projectType" label="Tipo de projeto" optional><input id="projectType" name="projectType" placeholder="Ex.: moradia, edifício, interior" className={inputCls} /></Field>
-            <Field id="service" label="Serviço pretendido" optional>
-              <select id="service" name="service" className={inputCls} defaultValue="">
-                <option value="">Ainda não sei</option>
-                <option>Renders de exteriores</option>
-                <option>Renders de interiores</option>
-                <option>Animação / vídeo</option>
-                <option>Vários dos anteriores</option>
-              </select>
-            </Field>
+            {lockArea && (
+              <Field id="service" label="Serviço pretendido" optional>
+                <select id="service" name="service" className={inputCls} defaultValue="">
+                  <option value="">Ainda não sei</option>
+                  <option>Renders de exteriores</option>
+                  <option>Renders de interiores</option>
+                  <option>Animação / vídeo</option>
+                  <option>Vários dos anteriores</option>
+                </select>
+              </Field>
+            )}
             <Field id="timeframe" label="Prazo indicativo" optional><input id="timeframe" name="timeframe" className={inputCls} /></Field>
           </>
         )}

@@ -21,6 +21,7 @@ export const constructionSchema = z.object({
   location: optional(160),
   workType: optional(120),
   budget: optional(120),
+  service: optional(120),
 });
 
 export const visualizationSchema = z.object({
