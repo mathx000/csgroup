@@ -30,7 +30,7 @@ export const media = {
     poster: "/media/hero-cidade.jpg",
     alt: "Vídeo com vista aérea de edifícios residenciais numa cidade",
   },
-  empresa: image("empresa-moradia.jpg", "Moradia contemporânea rodeada por jardim"),
+  empresa: image("render-exterior.jpg", "Render 3D de uma moradia contemporânea"),
   moradia: image("moradia-contemporanea.jpg", "Moradia contemporânea de linhas minimalistas"),
   edificio: image("edificio-residencial.jpg", "Edifício residencial contemporâneo com varandas"),
   interior: image("interior-sala.jpg", "Sala de estar moderna e luminosa"),
