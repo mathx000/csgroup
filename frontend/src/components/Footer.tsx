@@ -20,10 +20,7 @@ export function Footer() {
         <div>
           <h2 className="font-display text-xl">Serviços</h2>
           <ul className="mt-4 space-y-2 text-sm text-osso/80">
-            <li><Link className="hover:text-areia" href="/construcao">Construção e execução de obras</Link></li>
-            <li><Link className="hover:text-areia" href="/visualizacao-3d">Visualização arquitetónica 3D</Link></li>
             <li><Link className="hover:text-areia" href="/contactos">Promoção imobiliária</Link></li>
-            <li><Link className="hover:text-areia" href="/construcao">Construção civil</Link></li>
             <li><Link className="hover:text-areia" href="/contactos">Aluguer de maquinaria e equipamentos</Link></li>
           </ul>
         </div>

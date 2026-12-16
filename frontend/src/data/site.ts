@@ -3,15 +3,15 @@ export const siteConfig = {
   name: "CS Group",
   legalName: null as string | null, // Denominação social completa
   signature: "Construímos soluções. Edificamos confiança.", // do logótipo
-  heroLine: "Construção e visualização arquitetónica, ligadas pela mesma visão de qualidade.",
+  heroLine: "Projetos imobiliários conduzidos com rigor, confiança e visão de futuro.",
   description:
-    "A CS Group executa obras e produz visualização arquitetónica 3D e vídeo para projetos de construção e imobiliário em Portugal.",
+    "A CS Group acompanha projetos imobiliários com rigor, transparência e atenção ao detalhe em Portugal.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   // Mostra a faixa "versão de demonstração" no topo. Pôr false ao publicar com conteúdos reais.
   demoMode: true,
   contact: {
-    email: null as string | null,
-    phone: null as string | null,
+    email: "cs.group.lda@gmail.com",
+    phone: "936 710 992",
     address: null as string | null,
     nif: null as string | null,
     licenseNumber: null as string | null, // alvará / licença de construção
@@ -25,8 +25,5 @@ export const siteConfig = {
 export const nav = [
   { href: "/", label: "Início" },
   { href: "/empresa", label: "Empresa" },
-  { href: "/construcao", label: "Construção" },
-  { href: "/visualizacao-3d", label: "Visualização 3D" },
-  { href: "/projetos", label: "Projetos" },
   { href: "/contactos", label: "Contactos" },
 ] as const;

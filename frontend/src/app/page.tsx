@@ -4,7 +4,6 @@ import { CtaFinal } from "@/components/sections/home/CtaFinal";
 import { DuasAreas } from "@/components/sections/home/DuasAreas";
 import { Empresa } from "@/components/sections/home/Empresa";
 import { Hero } from "@/components/sections/home/Hero";
-import { ProjetosDestaque } from "@/components/sections/home/ProjetosDestaque";
 import { VisualizacaoCta } from "@/components/sections/home/VisualizacaoCta";
 
 export default function Home() {
@@ -13,7 +12,6 @@ export default function Home() {
       <Hero />
       <Empresa />
       <DuasAreas />
-      <ProjetosDestaque />
       <VisualizacaoCta />
       <ComoTrabalhamos />
       <ComoMostramos />

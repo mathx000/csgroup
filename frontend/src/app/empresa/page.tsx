@@ -6,7 +6,7 @@ import { Imagem } from "@/components/sections/empresa/Imagem";
 
 export const metadata: Metadata = {
   title: "Empresa",
-  description: "Conheça a CS Group: construção e visualização arquitetónica, com a mesma exigência de qualidade.",
+  description: "Conheça a CS Group e a sua abordagem rigorosa a cada projeto.",
   alternates: { canonical: "/empresa" },
 };
 
@@ -14,7 +14,7 @@ export default function Empresa() {
   return (
     <>
       <PageIntro title="Construir e comunicar com o mesmo rigor.">
-        A CS Group junta a execução de obras à produção de visualização arquitetónica 3D e vídeo.
+        Na CS Group, acompanhamos projetos imobiliários com rigor, transparência e atenção ao detalhe. Valorizamos relações de confiança e soluções pensadas para criar valor duradouro em cada etapa.
       </PageIntro>
       <Imagem />
       <Abordagem />
